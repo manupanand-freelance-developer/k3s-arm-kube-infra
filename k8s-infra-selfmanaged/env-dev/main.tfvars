@@ -1,6 +1,8 @@
-env="dev"
-vpc_name     ="dev-private-vpc"
-subnet_name  ="dev-kube-subnet"
+
+env             ="dev"
+vpc_name        ="singapore-vpc"
+subnet_name     ="singapore-c"
+ami_id          ="ami-03a782c7db103396e"
 
 cp_ingress={
  
@@ -132,9 +134,9 @@ worker_udp_egress={
 }
 control_plane={
     master_node_1={
-      instance_type= "g5g.xlarge"#"c6i.large"#"t3.medium"  #intel
+      instance_type= "t4g.xlarge"#"g5g.xlarge"#"c6i.large"#"t3.medium"  #intel
                 policy_name=["AmazonEC2FullAccess","AmazonSSMFullAccess","AmazonS3ReadOnlyAccess","AmazonEKSClusterPolicy"]
-                volume_size=30  
+                volume_size=50 
           }
   
 }
@@ -144,7 +146,7 @@ worker_instance={
     worker-node-1={
       instance_type="g5g.xlarge" #"t3.medium"  #intel
                 policy_name=["AmazonEC2FullAccess","AmazonSSMFullAccess","AmazonS3ReadOnlyAccess","AmazonEKSWorkerNodePolicy"]
-                volume_size=30  
+                volume_size=50  
           }
     #  worker_node_2={
     #             instance_type="t3.small" #intel
